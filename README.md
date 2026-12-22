@@ -20,14 +20,14 @@ The analysis uses the U.S. agricultural soil N₂O meta-database compiled by Xia
 
 ### Filtering & Target Definitions
 1. Fertilized Monthly N₂O (n = 1,211):
-   - Filtered to fertilized treatments with non-null measurement duration (months, n = 1,224), computing `monthly N2O = Cumulative N2O (kg N/ha) / months`.
-   - Restricted to strictly positive fluxes (`monthly N2O > 0`, n = 1,211) and transformed to `log₁₀(monthly N2O)`.
+   - Filtered to fertilized treatments with non-null measurement duration (months, n = 1,224), computing monthly N2O = Cumulative N2O (kg N/ha) / months.
+   - Restricted to strictly positive fluxes (monthly N2O > 0, n = 1,211) and transformed to log₁₀(monthly N2O).
 2. Control-Corrected Emission Factor (EF₁, n = 794):
    - Uses EF₁ (%) corrected by control (n = 852 non-null rows within the fertilized subset).
-   - Restricted to strictly positive values (`EF₁ > 0`, n = 794) and transformed to `log₁₀(EF₁)`.
+   - Restricted to strictly positive values (EF₁ > 0, n = 794) and transformed to log₁₀(EF₁).
 
 ### Predictors
-- Continuous/Numerical (12): Total N (kg N/ha), Topsoil SOC content (g/kg), Topsoil pH, BD (g/cm³), Clay (%), Sand (%), prcp for measured period (mm), Annual prcp (mm), temp for measured period (C), Annual temp (C), EL (elevation), SL (slope). Transformation: Standardized using `StandardScaler()` inside a `ColumnTransformer` fit strictly on each training fold to prevent data leakage.
+- Continuous/Numerical (12): Total N (kg N/ha), Topsoil SOC content (g/kg), Topsoil pH, BD (g/cm³), Clay (%), Sand (%), prcp for measured period (mm), Annual prcp (mm), temp for measured period (C), Annual temp (C), EL (elevation), SL (slope). Transformation: Standardized using StandardScaler() inside a ColumnTransformer fit strictly on each training fold to prevent data leakage.
 - Categorical (9): N input type, Till group, Irr, Tile drain, N₂O reducing practice, Crop measured for the period, ESMC, Text group, Drain class. Encoding: One-hot encoded using OneHotEncoder(handle_unknown="ignore", sparse_output=False) inside the ColumnTransformer (fit on training folds only).
 - VIF-Reduced GLM Subset (17): Iterative removal of covariates with VIF > 5 which drops 4 covariates: Crop measured for the period, ESMC, Text group, and Drain class. The GLM pipeline uses OneHotEncoder(drop="first", handle_unknown="ignore", sparse_output=False) to avoid dummy-variable multicollinearity.
 
